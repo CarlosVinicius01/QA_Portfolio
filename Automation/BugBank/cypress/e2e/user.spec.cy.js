@@ -1,5 +1,7 @@
 describe('BugBank Tests', () => {
 
+  // Register Tests
+
   it('Register - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
 
@@ -47,6 +49,8 @@ describe('BugBank Tests', () => {
     cy.get('.cSdWPv').should('contain', 'As senhas não são iguais')
   })
 
+  // Login Tests
+
   it('Login - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
     
@@ -56,5 +60,20 @@ describe('BugBank Tests', () => {
     cy.get('.home__Text-sc-1auj767-9').should('contain', 'bem vindo ao BugBank')
   })
 
+  it('Login - Fail - Invalid Email', () => {
+    cy.visit('https://bugbank.netlify.app/')
+    cy.get('.card__login').find('[name="email"]').type('user@email')
+    cy.get('.card__login').find('[name="password"]').type('123456')
+    cy.get('.card__login').find('[type="submit"]').click()
+    cy.get('.cSdWPv').should('contain', 'Usuário ou senha inválido.')
+  })
+
+  it('Login - Fail - Invalid Password', () => {
+    cy.visit('https://bugbank.netlify.app/')
+    cy.get('.card__login').find('[name="email"]').type('user@email.com')
+    cy.get('.card__login').find('[name="password"]').type('654321')
+    cy.get('.card__login').find('[type="submit"]').click()
+    cy.get('.cSdWPv').should('contain', 'Usuário ou senha inválido.')
+  })
+
 })
-  

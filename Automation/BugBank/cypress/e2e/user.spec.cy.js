@@ -12,16 +12,29 @@ describe('BugBank Tests', () => {
     loginButton : '.card__login [type="submit"]'
   }
 
+  const userData = {
+    userSuccess: {
+      name: 'User Name',
+      email: 'user@email.com',
+      password: '123456',
+    },
+    userFailure: {
+      name: 'User Name',
+      email: 'user@email',
+      password: '654321',
+    },
+  }
+
   // Register Tests
 
   it('Register - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
 
     cy.get(selectorsList.registerButton).click()
-    cy.get(selectorsList.userEmail).type('user@email.com')
-    cy.get(selectorsList.userName).type('User Name')
-    cy.get(selectorsList.userPassword).type('123456')
-    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.userEmail).type(userData.userSuccess.email)
+    cy.get(selectorsList.userName).type(userData.userSuccess.name)
+    cy.get(selectorsList.userPassword).type(userData.userSuccess.password)
+    cy.get(selectorsList.userPasswordConfirmation).type(userData.userSuccess.password)
     cy.get(selectorsList.cadastroButton).click()
     cy.get('.cSdWPv').should('be.visible')
   })
@@ -30,10 +43,10 @@ describe('BugBank Tests', () => {
     cy.visit('https://bugbank.netlify.app/')
 
     cy.get(selectorsList.registerButton).click()
-    cy.get(selectorsList.userEmail).type('user@email')
-    cy.get(selectorsList.userName).type('User Name')
-    cy.get(selectorsList.userPassword).type('123456')
-    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.userEmail).type(userData.userFailure.email)
+    cy.get(selectorsList.userName).type(userData.userSuccess.name)
+    cy.get(selectorsList.userPassword).type(userData.userSuccess.password)
+    cy.get(selectorsList.userPasswordConfirmation).type(userData.userSuccess.password)
     cy.get(selectorsList.cadastroButton).click()
     cy.get('.input__warging').should('be.visible')
   })
@@ -42,9 +55,9 @@ describe('BugBank Tests', () => {
     cy.visit('https://bugbank.netlify.app/')
 
     cy.get(selectorsList.registerButton).click()
-    cy.get(selectorsList.userEmail).type('user@email.com')
-    cy.get(selectorsList.userPassword).type('123456')
-    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.userEmail).type(userData.userSuccess.email)
+    cy.get(selectorsList.userPassword).type(userData.userSuccess.password)
+    cy.get(selectorsList.userPasswordConfirmation).type(userData.userSuccess.password)
     cy.get(selectorsList.cadastroButton).click()
     cy.get('.cSdWPv').should('be.visible')
   })
@@ -53,10 +66,10 @@ describe('BugBank Tests', () => {
     cy.visit('https://bugbank.netlify.app/')
 
     cy.get(selectorsList.registerButton).click()
-    cy.get(selectorsList.userEmail).type('user@email.com')
-    cy.get(selectorsList.userName).type('User Name')
-    cy.get(selectorsList.userPassword).type('123456')
-    cy.get(selectorsList.userPasswordConfirmation).type('654321')
+    cy.get(selectorsList.userEmail).type(userData.userSuccess.email)
+    cy.get(selectorsList.userName).type(userData.userSuccess.name)
+    cy.get(selectorsList.userPassword).type(userData.userSuccess.password)
+    cy.get(selectorsList.userPasswordConfirmation).type(userData.userFailure.password)
     cy.get(selectorsList.cadastroButton).click()
     cy.get('.cSdWPv').should('be.visible')
   })
@@ -66,24 +79,24 @@ describe('BugBank Tests', () => {
   it('Login - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
     
-    cy.get(selectorsList.loginEmail).type('user@email.com')
-    cy.get(selectorsList.loginPassword).type('123456')
+    cy.get(selectorsList.loginEmail).type(userData.userSuccess.email)
+    cy.get(selectorsList.loginPassword).type(userData.userSuccess.password)
     cy.get(selectorsList.loginButton).click()
     cy.get('.home__Text-sc-1auj767-9').should('be.visible')
   })
 
   it('Login - Fail - Invalid Email', () => {
     cy.visit('https://bugbank.netlify.app/')
-    cy.get(selectorsList.loginEmail).type('user@email')
-    cy.get(selectorsList.loginPassword).type('123456')
-   cy.get(selectorsList.loginButton).click()
+    cy.get(selectorsList.loginEmail).type(userData.userFailure.email)
+    cy.get(selectorsList.loginPassword).type(userData.userSuccess.password)
+    cy.get(selectorsList.loginButton).click()
     cy.get('.input__warging').should('be.visible')
   })
 
   it('Login - Fail - Invalid Password', () => {
     cy.visit('https://bugbank.netlify.app/')
-    cy.get(selectorsList.loginEmail).type('user@email.com')
-    cy.get(selectorsList.loginPassword).type('654321')
+    cy.get(selectorsList.loginEmail).type(userData.userSuccess.email)
+    cy.get(selectorsList.loginPassword).type(userData.userFailure.password)
     cy.get(selectorsList.loginButton).click()
     cy.get('.cSdWPv').should('be.visible')
   })

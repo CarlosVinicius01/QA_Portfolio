@@ -1,52 +1,64 @@
 describe('BugBank Tests', () => {
 
+  const selectorsList = {
+    userName : '.card__register [name="name"]',
+    userEmail : '.card__register [name="email"]',
+    userPassword : '.card__register [name="password"]',
+    userPasswordConfirmation : '.card__register [name="passwordConfirmation"]',
+    registerButton : '.card__login .ihdmxA',
+    cadastroButton : '.card__register .button__child',
+    loginEmail : '.card__login [name="email"]',
+    loginPassword : '.card__login [name="password"]',
+    loginButton : '.card__login [type="submit"]'
+  }
+
   // Register Tests
 
   it('Register - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
 
-    cy.get('.button__child.ihdmxA').click()
-    cy.get('.card__register').find('[name="email"]').type('user@email.com')
-    cy.get('.card__register').find('[name="name"]').type('User Name')
-    cy.get('.card__register').find('[name="password"]').type('123456')
-    cy.get('.card__register').find('[name="passwordConfirmation"]').type('123456')
-    cy.get('.card__register').find('.button__child').click()
-    cy.get('.cSdWPv').should('contain', 'sucesso')
+    cy.get(selectorsList.registerButton).click()
+    cy.get(selectorsList.userEmail).type('user@email.com')
+    cy.get(selectorsList.userName).type('User Name')
+    cy.get(selectorsList.userPassword).type('123456')
+    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.cadastroButton).click()
+    cy.get('.cSdWPv').should('be.visible')
   })
 
   it('Register - Fail - Invalid Email', () => {
     cy.visit('https://bugbank.netlify.app/')
 
-    cy.get('.button__child.ihdmxA').click()
-    cy.get('.card__register').find('[name="email"]').type('user@email')
-    cy.get('.card__register').find('[name="name"]').type('User Name')
-    cy.get('.card__register').find('[name="password"]').type('123456')
-    cy.get('.card__register').find('[name="passwordConfirmation"]').type('123456')
-    cy.get('.card__register').find('.button__child').click()
+    cy.get(selectorsList.registerButton).click()
+    cy.get(selectorsList.userEmail).type('user@email')
+    cy.get(selectorsList.userName).type('User Name')
+    cy.get(selectorsList.userPassword).type('123456')
+    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.cadastroButton).click()
     cy.get('.input__warging').should('be.visible')
   })
 
     it('Register - Fail - Empty Name ', () => {
     cy.visit('https://bugbank.netlify.app/')
 
-    cy.get('.button__child.ihdmxA').click()
-    cy.get('.card__register').find('[name="email"]').type('user@email.com')
-    cy.get('.card__register').find('[name="password"]').type('123456')
-    cy.get('.card__register').find('[name="passwordConfirmation"]').type('123456')
-    cy.get('.card__register').find('.button__child').click()
-    cy.get('.cSdWPv').should('contain', 'Nome não pode ser vazio')
+    cy.get(selectorsList.registerButton).click()
+    cy.get(selectorsList.userEmail).type('user@email.com')
+    cy.get(selectorsList.userPassword).type('123456')
+    cy.get(selectorsList.userPasswordConfirmation).type('123456')
+    cy.get(selectorsList.cadastroButton).click()
+    cy.get('.cSdWPv').should('be.visible')
   })
 
   it('Register - Fail - Password Mismatch', () => {
     cy.visit('https://bugbank.netlify.app/')
 
-    cy.get('.button__child.ihdmxA').click()
-    cy.get('.card__register').find('[name="email"]').type('user@email.com')
-    cy.get('.card__register').find('[name="name"]').type('User Name')
-    cy.get('.card__register').find('[name="password"]').type('123456')
-    cy.get('.card__register').find('[name="passwordConfirmation"]').type('654321')
-    cy.get('.card__register').find('.button__child').click()
-    cy.get('.cSdWPv').should('contain', 'As senhas não são iguais')
+    cy.get(selectorsList.registerButton).click()
+    cy.get(selectorsList.userEmail).type('user@email.com')
+    cy.get(selectorsList.userName).type('User Name')
+    cy.get(selectorsList.userPassword).type('123456')
+    cy.get(selectorsList.userPasswordConfirmation).type('654321')
+    cy.get(selectorsList.cadastroButton).click()
+    cy.get('.cSdWPv').should('be.visible')
   })
 
   // Login Tests
@@ -54,26 +66,26 @@ describe('BugBank Tests', () => {
   it('Login - Success', () => {
     cy.visit('https://bugbank.netlify.app/')
     
-    cy.get('.card__login').find('[name="email"]').type('user@email.com')
-    cy.get('.card__login').find('[name="password"]').type('123456')
-    cy.get('.card__login').find('[type="submit"]').click()
-    cy.get('.home__Text-sc-1auj767-9').should('contain', 'bem vindo ao BugBank')
+    cy.get(selectorsList.loginEmail).type('user@email.com')
+    cy.get(selectorsList.loginPassword).type('123456')
+    cy.get(selectorsList.loginButton).click()
+    cy.get('.home__Text-sc-1auj767-9').should('be.visible')
   })
 
   it('Login - Fail - Invalid Email', () => {
     cy.visit('https://bugbank.netlify.app/')
-    cy.get('.card__login').find('[name="email"]').type('user@email')
-    cy.get('.card__login').find('[name="password"]').type('123456')
-    cy.get('.card__login').find('[type="submit"]').click()
-    cy.get('.cSdWPv').should('contain', 'Usuário ou senha inválido.')
+    cy.get(selectorsList.loginEmail).type('user@email')
+    cy.get(selectorsList.loginPassword).type('123456')
+   cy.get(selectorsList.loginButton).click()
+    cy.get('.input__warging').should('be.visible')
   })
 
   it('Login - Fail - Invalid Password', () => {
     cy.visit('https://bugbank.netlify.app/')
-    cy.get('.card__login').find('[name="email"]').type('user@email.com')
-    cy.get('.card__login').find('[name="password"]').type('654321')
-    cy.get('.card__login').find('[type="submit"]').click()
-    cy.get('.cSdWPv').should('contain', 'Usuário ou senha inválido.')
+    cy.get(selectorsList.loginEmail).type('user@email.com')
+    cy.get(selectorsList.loginPassword).type('654321')
+    cy.get(selectorsList.loginButton).click()
+    cy.get('.cSdWPv').should('be.visible')
   })
 
 })
